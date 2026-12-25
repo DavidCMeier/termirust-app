@@ -1,39 +1,43 @@
 # TermiRust
 
-Un terminal para Mac rápido y ligero, pensado para trabajar con varias sesiones a la vez y con agentes como Claude Code y Codex. Arranca en unos 150 ms y gasta unos 32 MB de RAM en reposo.
+Un terminal para Mac y Windows rápido y ligero, pensado para trabajar con varias sesiones a la vez y con agentes como Claude Code y Codex. En un Mac arranca en unos 150 ms y gasta unos 32 MB de RAM en reposo.
 
-**[Descargar la última versión](https://github.com/DavidCMeier/termirust-app/releases/latest)**
+## Descarga
 
-Necesita un Mac con Apple Silicon (M1 o posterior) y macOS 11 o posterior. Abre el `.dmg` y arrastra TermiRust a Aplicaciones. Está firmado y revisado por Apple, así que se abre sin avisos de seguridad. No se actualiza solo: para tener una versión nueva, vuelve a descargarlo aquí.
+- **Mac**: **[descargar la última versión](https://github.com/DavidCMeier/termirust-app/releases/latest)**. Necesita Apple Silicon (M1 o posterior) y macOS 11 o posterior. Abre el `.dmg` y arrastra TermiRust a Aplicaciones. Está firmado y revisado por Apple, así que se abre sin avisos de seguridad. No se actualiza solo: para tener una versión nueva, vuelve a descargarlo aquí.
+- **Windows**: en camino, por la tienda de Microsoft. Necesitará Windows 11, o Windows 10 desde la versión 2004, de 64 bits (x64). El enlace estará aquí cuando se publique.
 
-En este repositorio están la descarga y los plugins; el código no es público.
+En este repositorio están la descarga para Mac y los plugins; el código no es público.
 
 ## Qué hace
 
 - **Sesiones a la vista**: una barra dice de qué va cada una, qué ejecuta, en qué carpeta y rama está, y si trabaja, te espera o ha terminado.
 - **Paneles**: divide la ventana para ver varias sesiones a la vez.
-- **Vuelve donde lo dejaste**: al abrirlo recupera las sesiones, y Claude Code, Codex y OpenCode retoman su conversación. Si falla la aplicación, los programas siguen en marcha.
+- **Vuelve donde lo dejaste**: al abrirlo recupera las sesiones, y Claude Code, Codex y OpenCode retoman su conversación. Si falla la aplicación, en Mac los programas siguen en marcha.
 - **Tokens y agentes**: cuánto lleva gastado cada conversación y qué agentes tiene en marcha.
-- **Buscar y abrir**: busca en el historial, y abre en tu editor un `fichero:línea` con Cmd+clic.
+- **Buscar y abrir**: busca en el historial, y abre en tu editor un `fichero:línea` con Cmd+clic (Ctrl+clic en Windows).
 
-| Atajo | Acción |
-| --- | --- |
-| Cmd+T, Cmd+W | Abrir y cerrar una sesión |
-| Cmd+1…9, Ctrl+Tab | Ir a otra sesión |
-| Cmd+J | Ir a la siguiente que te espera o ha terminado |
-| Cmd+R | Cambiar el nombre de la sesión |
-| Cmd+B | Mostrar u ocultar la barra |
-| Cmd+D, Cmd+Mayús+D | Dividir a la derecha o hacia abajo |
-| Cmd+Opción+flechas | Pasar a otro panel |
-| Cmd+Mayús+O | Ocultar el panel, sin cerrar su sesión |
-| Cmd+F | Buscar |
-| Cmd+clic | Abrir el fichero o el enlace |
-| Cmd++, Cmd+-, Cmd+0 | Cambiar el tamaño del texto |
-| Cmd+, | Ajustes |
+| En Mac | En Windows | Acción |
+| --- | --- | --- |
+| Cmd+T, Cmd+W | Ctrl+Mayús+T, Ctrl+Mayús+W | Abrir y cerrar una sesión |
+| Cmd+1…9, Ctrl+Tab | Alt+1…9, Ctrl+Tab | Ir a otra sesión |
+| Cmd+J | Ctrl+Mayús+J | Ir a la siguiente que te espera o ha terminado |
+| Cmd+R | Ctrl+Mayús+R | Cambiar el nombre de la sesión |
+| Cmd+B | Ctrl+Mayús+B | Mostrar u ocultar la barra |
+| Cmd+D, Cmd+Mayús+D | Ctrl+Mayús+D, Ctrl+Mayús+E | Dividir a la derecha o hacia abajo |
+| Cmd+Opción+flechas | Ctrl+Mayús+flechas | Pasar a otro panel |
+| Cmd+Mayús+O | Ctrl+Mayús+O | Ocultar el panel, sin cerrar su sesión |
+| Cmd+C, Cmd+V | Ctrl+Mayús+C, Ctrl+Mayús+V | Copiar y pegar |
+| Cmd+F | Ctrl+Mayús+F | Buscar |
+| Cmd+clic | Ctrl+clic | Abrir el fichero o el enlace |
+| Cmd++, Cmd+-, Cmd+0 | Ctrl++, Ctrl+-, Ctrl+0 | Cambiar el tamaño del texto |
+| Cmd+, | Ctrl+Mayús+P | Ajustes |
+
+En Windows, la carpeta y la rama se siguen en `cmd`; con PowerShell se ve la carpeta desde la que se abrió.
 
 ## Tokens y agentes en la barra
 
-Lo cuentan los propios agentes con un plugin. Instala el que uses:
+Lo cuentan los propios agentes con un plugin. Instala el que uses. En Windows, el de Claude Code necesita [Git para Windows](https://git-scm.com/downloads/win):
 
 ```sh
 # Claude Code: agentes y permisos
@@ -45,7 +49,7 @@ codex plugin marketplace add DavidCMeier/termirust-app
 codex plugin add termirust@termirust
 ```
 
-Los tokens, el contexto y los límites de Claude Code salen de su línea de estado, que un plugin no puede cambiar. Para conectarla, ejecuta esto **dentro de TermiRust**. Si ya tienes una línea de estado, no la toca y explica cómo combinarlas:
+Los tokens, el contexto y los límites de Claude Code salen de su línea de estado, que un plugin no puede cambiar. Para conectarla, ejecuta esto **dentro de TermiRust** (en Windows, desde Git Bash). Si ya tienes una línea de estado, no la toca y explica cómo combinarlas:
 
 ```sh
 "$TERMIRUST_BIN" --conectar claude
@@ -58,4 +62,4 @@ Los tokens, el contexto y los límites de Claude Code salen de su línea de esta
 
 ## Licencia
 
-TermiRust y sus plugins se pueden usar con la licencia [MIT](LICENSE-MIT) o con la [Apache 2.0](LICENSE-APACHE), la que prefieras. Las de los componentes que usa están dentro de la aplicación, en `Contents/Resources/Licencias`.
+TermiRust y sus plugins se pueden usar con la licencia [MIT](LICENSE-MIT) o con la [Apache 2.0](LICENSE-APACHE), la que prefieras. Las de los componentes que usa están dentro de la aplicación, en la carpeta `Licencias`.
