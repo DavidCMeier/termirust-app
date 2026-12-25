@@ -1,0 +1,6 @@
+{
+  "name": "termirust",
+  "version": "0.1.0",
+  "description": "Le dice a TermiRust qué agentes tiene en marcha cada sesión y cuándo te espera. Fuera de TermiRust no hace nada.",
+  "author": { "name": "TermiRust" }
+}

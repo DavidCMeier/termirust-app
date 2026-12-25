@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "termirust",
+  "version": "0.1.0",
+  "description": "Le dice a TermiRust los tokens de cada sesión, qué agentes tiene en marcha y cuándo te espera. Fuera de TermiRust no hace nada.",
+  "author": { "name": "TermiRust" },
+  "extensions": { "com.openai": { "hooks": "./hooks/hooks.json" } }
+}

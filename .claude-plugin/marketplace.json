@@ -1,0 +1,12 @@
+{
+  "name": "termirust",
+  "description": "Enseña en la barra de TermiRust lo que hace Claude Code en cada sesión.",
+  "owner": { "name": "TermiRust" },
+  "plugins": [
+    {
+      "name": "termirust",
+      "source": "./plugins/claude-code",
+      "description": "Le dice a TermiRust qué agentes tiene en marcha cada sesión y cuándo te espera."
+    }
+  ]
+}

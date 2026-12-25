@@ -1,0 +1,76 @@
+{
+  "description": "Cada aviso lo resume el propio TermiRust y no sale del equipo.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -z \"$TERMIRUST_BIN\" ] || \"$TERMIRUST_BIN\" --aviso",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -z \"$TERMIRUST_BIN\" ] || \"$TERMIRUST_BIN\" --aviso",
+            "timeout": 1
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -z \"$TERMIRUST_BIN\" ] || \"$TERMIRUST_BIN\" --aviso",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -z \"$TERMIRUST_BIN\" ] || \"$TERMIRUST_BIN\" --aviso",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -z \"$TERMIRUST_BIN\" ] || \"$TERMIRUST_BIN\" --aviso",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -z \"$TERMIRUST_BIN\" ] || \"$TERMIRUST_BIN\" --aviso",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}
