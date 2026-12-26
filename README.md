@@ -16,6 +16,7 @@ En este repositorio están la descarga para Mac y los plugins; el código no es 
 - **Vuelve donde lo dejaste**: al abrirlo recupera las sesiones, y Claude Code, Codex y OpenCode retoman su conversación. Si falla la aplicación, en Mac los programas siguen en marcha.
 - **Tokens y agentes**: cuánto lleva gastado cada conversación y qué agentes tiene en marcha.
 - **Buscar y abrir**: busca en el historial, y abre en tu editor un `fichero:línea` con Cmd+clic (Ctrl+clic en Windows).
+- **Empieza como quieras**: elige con qué se abre cada sesión, sea otra shell o cualquier orden, como `ssh servidor` o `claude`.
 
 | En Mac | En Windows | Acción |
 | --- | --- | --- |
@@ -33,7 +34,17 @@ En este repositorio están la descarga para Mac y los plugins; el código no es 
 | Cmd++, Cmd+-, Cmd+0 | Ctrl++, Ctrl+-, Ctrl+0 | Cambiar el tamaño del texto |
 | Cmd+, | Ctrl+Mayús+P | Ajustes |
 
-En Windows, la carpeta y la rama se siguen en `cmd`; con PowerShell se ve la carpeta desde la que se abrió.
+## Elegir con qué empieza cada sesión
+
+De serie, con tu shell de siempre, que en Windows es `cmd`. Para cambiarlo, abre los ajustes y añade esta línea:
+
+```toml
+programa_inicial = "bash"
+```
+
+Vale `zsh`, `bash`, `fish` o `nu` en Mac; `powershell`, `pwsh`, `cmd` o `bash` (el de Git) en Windows, y en los dos cualquier otra orden. Se aplica a las sesiones que abras después.
+
+En Windows, la barra sigue la carpeta y la rama en `cmd`, y también en PowerShell y Git Bash si los eliges aquí. Si los abres a mano dentro de `cmd`, se ve la carpeta desde la que los abriste.
 
 ## Tokens y agentes en la barra
 
